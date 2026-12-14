@@ -15,6 +15,6 @@ Close the popup, skip to another song, and let it play for five seconds. Pause p
 
 ## Privacy and limitations
 
-The extension requests access to open.spotify.com and local extension storage. It keeps one tab label in the browser profile, replacing it on the next eligible update. It has no backend and sends no listening data to a portfolio. Removing the extension clears its local data.
+The extension reads open.spotify.com and keeps the latest tab label and its matching track ID in local extension storage. On www.sravansurya.in and localhost port 3000 it inserts that label into the portfolio widget in this browser only. The label is visible to scripts on the page. The extension has no backend. The widget is hidden below 1024 pixels and in private windows. Removing the extension clears its local data.
 
-The label comes from the browser. Audio detection can lag, and a tab title alone cannot verify a recording or reliably exclude every ad. Use a single Spotify tab. Tested manually in Brave on Windows. Chrome remains unverified.
+Reload EchoFlow and refresh Spotify and the portfolio after updating. The portfolio opens the track link from the player when available, otherwise it searches Spotify for the tab label. The label comes from the browser. Audio detection can lag, and a tab title alone cannot verify a recording or reliably exclude every ad. Use a single Spotify tab. Tested manually in Brave on Windows. Chrome remains unverified.

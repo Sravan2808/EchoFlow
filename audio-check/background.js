@@ -7,9 +7,9 @@ async function readPlayer() {
   }
 
   const tabs = await chrome.tabs.query({ url: spotify })
-  const { lastPlayed } = await storage.get('lastPlayed')
+  const { lastPlayed, trackId } = await storage.get(['lastPlayed', 'trackId'])
   const idle = reason => lastPlayed
-    ? { status: 'Last Played', title: lastPlayed, reason }
+    ? { status: 'Last Played', title: lastPlayed, trackId, reason }
     : { status: reason }
 
   if (!tabs.length) return idle('Spotify closed')
@@ -24,8 +24,14 @@ async function readPlayer() {
   if (!title || /^(?:spotify(?:\s*[-:•–—|]?\s*web player\b.*)?|advertisement|spotify ad|ad break)$/i.test(title)) {
     return idle('Track title unavailable')
   }
-  if (lastPlayed !== title) await storage.set({ lastPlayed: title })
-  return { status: 'Now Playing', title }
+  const track = await chrome.tabs.sendMessage(tab.id, 'current-track').catch(() => null)
+  const id = track?.title === title && /^[a-zA-Z0-9]{22}$/.test(track.id)
+    ? track.id
+    : lastPlayed === title ? trackId ?? null : null
+  if (lastPlayed !== title || id !== trackId) {
+    await storage.set({ lastPlayed: title, trackId: id })
+  }
+  return { status: 'Now Playing', title, trackId: id }
 }
 
 // Serialize reads and writes so a slower earlier event cannot overwrite a newer song.

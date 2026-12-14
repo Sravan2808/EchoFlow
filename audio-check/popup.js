@@ -7,7 +7,7 @@ function render({ status, title = '', reason = '' }) {
   if (statusLabel.textContent !== status) statusLabel.textContent = status
   if (titleLabel.textContent !== title) titleLabel.textContent = title
   details.hidden = !title
-  note.textContent = (reason ? reason + '. ' : '') + 'Only the latest Spotify label is saved on this device. Nothing is shared.'
+  note.textContent = (reason ? reason + '. ' : '') + 'Only the latest Spotify label is saved on this device. The desktop portfolio can display it in this browser.'
 }
 
 async function checkAudio() {
