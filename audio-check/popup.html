@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EchoFlow Audio Check</title>
+<style>
+body{width:290px;margin:0;padding:20px;background:#122228;color:white;font:15px/1.45 system-ui}
+small{color:#82ebcd;letter-spacing:2px}h1{font-size:21px;margin:12px 0}
+p{color:#c1d1d6;margin:0;font-size:13px}
+section{background:#1c35w3b;border-radius:10px;padding:14px;margin:0 0 14px}
+#title{display:block;overflow-wrap:anywhere;font-size:17px;margin-top:6px}
+section small{font-size:11px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<small>ECHOFLOW · ON THIS DEVICE</small>
+<h1 id="status" role="status">Checking Spotify…</h1>
+<section hidden id="details">
+  <small>SPOTIFY TAB TITLE</small>
+  <strong id="title" dir="auto" aria-live="polite"></strong>
+</section>
+<p id="note">Checking local playback…</p>
+<script src="popup.js"></script>
+</body>
+</html>
+
